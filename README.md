@@ -152,17 +152,17 @@ The script estimates the input-gradient norm and the largest absolute eigenvalue
 
 `perturbation.py` supports class-wise and sample-wise perturbations. The `--epsilon` and `--step_size` arguments are specified in pixel-value units (0–255) and are divided by 255 internally. For example, `--epsilon 1` corresponds to an \(\ell_\infty\) budget of \(1/255\).
 
-The following is an example command for generating class-wise min-max perturbations from a selected surrogate checkpoint:
+The following is an example command for generating class-wise target-poison (TAP-style) perturbations from a selected surrogate checkpoint:
 
 ```bash
-python perturbation.py \\
-  --version resnet18 \\
-  --config_path configs/cifar10 \\
-  --load_model \\
-  --load_model_epoch 32 \\
-  --attack_type min-max \\
-  --perturb_type classwise \\
-  --epsilon 1 \\
+python perturbation.py \
+  --version resnet18 \
+  --config_path configs/cifar10 \
+  --load_model \
+  --load_model_epoch 32 \
+  --attack_type target-poison \
+  --perturb_type classwise \
+  --epsilon 1 \
   --exp_name runs/tap_cifar10_eps1
 ```
 
@@ -175,17 +175,17 @@ The generated perturbation tensor is saved as `perturbation.pt` under the experi
 `poisoning.py` provides the target-model training entry point. A representative command is:
 
 ```bash
-python poisoning.py \\
-  --version resnet18 \\
-  --config_path configs/cifar10 \\
-  --train \\
-  --train_data_type PoisonCIFAR10 \\
-  --test_data_type CIFAR10 \\
-  --perturb_type classwise \\
-  --perturb_tensor_filepath /path/to/perturbation.pt \\
-  --poison_rate 1.0 \\
-  --train_data_path /path/to/cifar10 \\
-  --test_data_path /path/to/cifar10 \\
+python poisoning.py \
+  --version resnet18 \
+  --config_path configs/cifar10 \
+  --train \
+  --train_data_type PoisonCIFAR10 \
+  --test_data_type CIFAR10 \
+  --perturb_type classwise \
+  --perturb_tensor_filepath /path/to/perturbation.pt \
+  --poison_rate 1.0 \
+  --train_data_path /path/to/cifar10 \
+  --test_data_path /path/to/cifar10 \
   --exp_name runs/target_cifar10
 ```
 
