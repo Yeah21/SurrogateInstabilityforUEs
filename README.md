@@ -31,27 +31,27 @@ We develop a stability-based selection strategy for both single-level and bi-lev
 
 ### 1. Stability metric for single-level UEs
 
-For a surrogate model \(h\), we define its stability score as
+For a surrogate model $h$, we define its stability score as
 
-\[
+$
 \mathcal{I}(h)=
-\mathbb{E}_{\bm{x}\sim\mathcal{D}_C}
+\mathbb{E}_{\mathbf{x}\sim\mathcal{D}_C}
 \left[
-\|\bm{\eta}\|_2
-\|\nabla_{\bm{x}}\ell(h,\bm{x})\|_2
+\|\boldsymbol{\eta}\|_2
+\|\nabla_{\mathbf{x}}\ell(h,\mathbf{x})\|_2
 +
-\frac{1}{2}\|\bm{\eta}\|_2^2
-\rho\!\left(H_{\bm{x}}\ell(h,\bm{x})\right)
+\frac{1}{2}\|\boldsymbol{\eta}\|_2^2
+\rho\!\left(H_{\mathbf{x}}\ell(h,\mathbf{x})\right)
 \right],
-\]
+$
 
-where \(\mathcal{D}_C\) is the clean training distribution, \(\bm{\eta}\) is the perturbation, and \(\rho(\cdot)\) denotes the spectral radius of the input Hessian.
+where $\mathcal{D}_C$ is the clean training distribution, $\boldsymbol{\eta}$ is the perturbation, and $\rho(\cdot)$ denotes the spectral radius of the input Hessian.
 
-Given a surrogate training trajectory \(\{h_S^t\}_{t=1}^{T}\), we select the checkpoint with the largest stability score:
+Given a surrogate training trajectory $\{h_S^t\}_{t=1}^{T}$, we select the checkpoint with the largest stability score:
 
-\[
+$
 t^*=\arg\max_{t\in[1,T]}\mathcal{I}(h_S^t).
-\]
+$
 
 For ensemble-based methods, we select a consecutive window of checkpoints with the largest average stability score.
 
@@ -59,11 +59,11 @@ For ensemble-based methods, we select a consecutive window of checkpoints with t
 
 In bi-level optimization, the surrogate evolves jointly with the perturbations. We evaluate the average stability over the optimization trajectory:
 
-\[
+$
 \bar{\mathcal{I}}(h)
 =
 \frac{1}{m}\sum_{t=1}^{m}\mathcal{I}(h_S^t).
-\]
+$
 
 A larger average stability score is used to identify more promising perturbation-generation runs.
 
@@ -84,9 +84,9 @@ Lower target-model test accuracy indicates stronger poisoning effectiveness.
 
 | Setting | Conventional selection | Stability-guided selection |
 |---|---:|---:|
-| TAP, CIFAR-10, \(\epsilon=1/255\) | 46.02% | **22.98%** |
-| EM, CIFAR-10, \(\epsilon=1/255\) | 94.20% | **10.67%** |
-| SEP, CIFAR-100, \(\epsilon=4/255\) | 40.33% | **1.03%** |
+| TAP, CIFAR-10, $\epsilon=1/255$ | 46.02% | **22.98%** |
+| EM, CIFAR-10, $\epsilon=1/255$ | 94.20% | **10.67%** |
+| SEP, CIFAR-100, $\epsilon=4/255$ | 40.33% | **1.03%** |
 
 The paper also reports an average reduction of approximately **18%** in target-model test accuracy compared with using well-trained surrogates.
 
@@ -150,7 +150,7 @@ The script estimates the input-gradient norm and the largest absolute eigenvalue
 
 ### 3. Generate perturbations
 
-`perturbation.py` supports class-wise and sample-wise perturbations. The `--epsilon` and `--step_size` arguments are specified in pixel-value units (0–255) and are divided by 255 internally. For example, `--epsilon 1` corresponds to an \(\ell_\infty\) budget of \(1/255\).
+`perturbation.py` supports class-wise and sample-wise perturbations. The `--epsilon` and `--step_size` arguments are specified in pixel-value units (0–255) and are divided by 255 internally. For example, `--epsilon 1` corresponds to an $\ell_\infty$ budget of $1/255$.
 
 The following is an example command for generating class-wise target-poison (TAP-style) perturbations from a selected surrogate checkpoint:
 
