@@ -33,7 +33,7 @@ We develop a stability-based selection strategy for both single-level and bi-lev
 
 For a surrogate model $h$, we define its stability score as
 
-$
+$$
 \mathcal{I}(h)=
 \mathbb{E}_{\mathbf{x}\sim\mathcal{D}_C}
 \left[
@@ -43,15 +43,15 @@ $
 \frac{1}{2}\|\boldsymbol{\eta}\|_2^2
 \rho\!\left(H_{\mathbf{x}}\ell(h,\mathbf{x})\right)
 \right],
-$
+$$
 
 where $\mathcal{D}_C$ is the clean training distribution, $\boldsymbol{\eta}$ is the perturbation, and $\rho(\cdot)$ denotes the spectral radius of the input Hessian.
 
 Given a surrogate training trajectory $\{h_S^t\}_{t=1}^{T}$, we select the checkpoint with the largest stability score:
 
-$
+$$
 t^*=\arg\max_{t\in[1,T]}\mathcal{I}(h_S^t).
-$
+$$
 
 For ensemble-based methods, we select a consecutive window of checkpoints with the largest average stability score.
 
@@ -59,11 +59,11 @@ For ensemble-based methods, we select a consecutive window of checkpoints with t
 
 In bi-level optimization, the surrogate evolves jointly with the perturbations. We evaluate the average stability over the optimization trajectory:
 
-$
+$$
 \bar{\mathcal{I}}(h)
 =
 \frac{1}{m}\sum_{t=1}^{m}\mathcal{I}(h_S^t).
-$
+$$
 
 A larger average stability score is used to identify more promising perturbation-generation runs.
 
